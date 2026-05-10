@@ -38,8 +38,8 @@ const events = [
     location: 'Main Venue, Gaya',
     dress: 'Formal Indian · Silk & Embroidery',
     desc: 'The sacred Vivah ceremony takes place under the mandap, as Sanskaar and Ridhima take their seven vows around the holy fire. Witness the most auspicious moment as two souls become one.',
-    color: '#7A1F2B',
-    bg: '#FFF0F2',
+    color: '#C9861A',
+    bg: '#FFF8EC',
   },
   {
     icon: '🍽',
@@ -86,7 +86,7 @@ export default function Wedding() {
         <div style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'url(https://images.unsplash.com/photo-1599842057874-37393e9342df?w=1200&q=80)',
+          backgroundImage: 'url(https://images.unsplash.com/photo-1745573674206-1d4805fcc427?w=1200&q=80)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           opacity: 0.12,
@@ -313,7 +313,7 @@ export default function Wedding() {
           }}>
             {[
               {
-                icon: '🕌',
+                icon: '🪔',
                 title: 'Mehendi Venue',
                 address: "Bride's Family Residence\nBodhgaya, Bihar — 824231",
                 note: "Day 1 · November 20, 2026",

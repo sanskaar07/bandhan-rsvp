@@ -6,7 +6,6 @@ import { Menu, X } from 'lucide-react'
 const links = [
   { to: '/', label: 'Home' },
   { to: '/wedding', label: 'The Wedding' },
-  { to: '/rsvp', label: 'RSVP' },
 ]
 
 export default function Navbar() {
@@ -136,8 +135,8 @@ export default function Navbar() {
                 fontWeight: 700,
                 letterSpacing: '0.15em',
                 textTransform: 'uppercase',
-                background: 'linear-gradient(135deg, var(--crimson), var(--crimson-light))',
-                color: '#fff',
+                background: 'linear-gradient(135deg, var(--gold), var(--gold-light))',
+                color: 'var(--text-dark)',
                 padding: '0.5rem 1.3rem',
                 borderRadius: '100px',
                 textDecoration: 'none',
@@ -221,8 +220,8 @@ export default function Navbar() {
                 fontWeight: 700,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                background: 'linear-gradient(135deg, var(--crimson), var(--crimson-light))',
-                color: '#fff',
+                background: 'linear-gradient(135deg, var(--gold), var(--gold-light))',
+                color: 'var(--text-dark)',
                 padding: '0.75rem 1.5rem',
                 borderRadius: '100px',
                 textDecoration: 'none',

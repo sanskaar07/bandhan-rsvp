@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { User, Phone, Minus, Plus, CheckCircle, AlertCircle, Loader } from 'lucide-react'
+import { User, Phone, Minus, Plus, CheckCircle, AlertCircle, Loader, Copy, Check } from 'lucide-react'
 import { submitRSVP } from '../lib/rsvp'
 
 const EVENTS = [
@@ -16,7 +16,8 @@ const DIETARY = [
   { id: 'none', label: 'No Preference', icon: '🍽' },
 ]
 
-// Simple canvas confetti
+const UPI_ID = 'sanskaarsinghh@ybl'
+
 function Confetti({ active }) {
   const canvasRef = useRef(null)
   const particles = useRef([])
@@ -30,7 +31,7 @@ function Confetti({ active }) {
     canvas.width = window.innerWidth
     canvas.height = window.innerHeight
 
-    const colors = ['#C9A24A', '#7A1F2B', '#F0DFA0', '#DEB96A', '#9B2535', '#FAF4E6', '#FFD700']
+    const colors = ['#C9A24A', '#DEB96A', '#F0DFA0', '#FAF4E6', '#FFD700', '#F5C842', '#fff']
     particles.current = Array.from({ length: 120 }, () => ({
       x: Math.random() * canvas.width,
       y: -10 - Math.random() * 100,
@@ -79,14 +80,129 @@ function Confetti({ active }) {
       ref={canvasRef}
       style={{
         position: 'fixed',
-        top: 0,
-        left: 0,
+        top: 0, left: 0,
         pointerEvents: 'none',
         zIndex: 9999,
         width: '100vw',
         height: '100vh',
       }}
     />
+  )
+}
+
+function UPISection() {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(UPI_ID).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.6, duration: 0.5 }}
+      style={{
+        background: 'linear-gradient(135deg, #FFFBF0, #F5E6C0)',
+        borderRadius: '16px',
+        padding: '1.75rem',
+        margin: '1.5rem 0',
+        border: '1px solid rgba(201,162,74,0.35)',
+        textAlign: 'center',
+      }}
+    >
+      <div style={{ fontSize: '2rem', marginBottom: '0.6rem' }}>💸</div>
+      <h3 style={{
+        fontFamily: "'Cormorant Garamond', Georgia, serif",
+        fontSize: '1.4rem',
+        color: 'var(--crimson)',
+        fontWeight: 700,
+        marginBottom: '0.5rem',
+      }}>
+        Aashirwad Digital Bhejo 😏
+      </h3>
+      <p style={{
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '0.82rem',
+        color: 'var(--text-mid)',
+        lineHeight: 1.75,
+        marginBottom: '1.2rem',
+        maxWidth: '360px',
+        margin: '0 auto 1.2rem',
+      }}>
+        Aapka aana hi sabse bada tohfa hai — seriously. But since bade log kehte hain{' '}
+        <em>"shagun zaroor dena"</em>, hum bhi ek chota sa suggestion dena chahte hain... 🙈
+        <br />Gift lao ya mat lao, par UPI toh hamesha kaam aata hai. 💛
+      </p>
+
+      <div style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '0.75rem',
+        background: '#fff',
+        borderRadius: '12px',
+        padding: '0.75rem 1.25rem',
+        border: '1px solid rgba(201,162,74,0.3)',
+        boxShadow: '0 2px 12px rgba(44,26,14,0.06)',
+      }}>
+        <div>
+          <p style={{
+            fontFamily: 'system-ui, sans-serif',
+            fontSize: '0.6rem',
+            fontWeight: 700,
+            letterSpacing: '0.15em',
+            textTransform: 'uppercase',
+            color: 'var(--gold)',
+            marginBottom: '0.2rem',
+          }}>
+            UPI ID
+          </p>
+          <p style={{
+            fontFamily: 'system-ui, sans-serif',
+            fontSize: '1rem',
+            fontWeight: 700,
+            color: 'var(--text-dark)',
+            letterSpacing: '0.02em',
+          }}>
+            {UPI_ID}
+          </p>
+        </div>
+        <button
+          onClick={handleCopy}
+          style={{
+            background: copied ? 'rgba(201,162,74,0.15)' : 'rgba(201,162,74,0.1)',
+            border: '1px solid rgba(201,162,74,0.3)',
+            borderRadius: '8px',
+            padding: '0.4rem 0.7rem',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.3rem',
+            color: 'var(--gold)',
+            fontFamily: 'system-ui, sans-serif',
+            fontSize: '0.72rem',
+            fontWeight: 600,
+            transition: 'all 0.2s',
+          }}
+        >
+          {copied ? <Check size={13} /> : <Copy size={13} />}
+          {copied ? 'Copied!' : 'Copy'}
+        </button>
+      </div>
+
+      <p style={{
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '0.72rem',
+        color: 'var(--text-light)',
+        fontStyle: 'italic',
+        marginTop: '0.9rem',
+      }}>
+        PS: Yeh optional hai... mostly. 😄 Aapka pyaar hi kaafi hai. ❤️
+      </p>
+    </motion.div>
   )
 }
 
@@ -126,7 +242,7 @@ export default function RSVP() {
     message: '',
   })
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState('idle') // idle | loading | success | error
+  const [status, setStatus] = useState('idle')
   const [errorMsg, setErrorMsg] = useState('')
   const [showConfetti, setShowConfetti] = useState(false)
 
@@ -192,12 +308,12 @@ export default function RSVP() {
           }}
         >
           <div style={{
-            maxWidth: '520px',
+            maxWidth: '560px',
             width: '100%',
             textAlign: 'center',
             background: '#fff',
             borderRadius: '24px',
-            padding: '3.5rem 2.5rem',
+            padding: 'clamp(2rem, 5vw, 3.5rem)',
             boxShadow: '0 20px 60px rgba(44,26,14,0.1)',
             border: '1px solid rgba(201,162,74,0.2)',
           }}>
@@ -208,119 +324,118 @@ export default function RSVP() {
             >
               🌺
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                background: 'rgba(122,31,43,0.08)',
-                border: '1px solid rgba(122,31,43,0.2)',
-                borderRadius: '100px',
-                padding: '0.4rem 1.1rem',
-                marginBottom: '1.5rem',
-              }}>
-                <CheckCircle size={14} style={{ color: 'var(--crimson)' }} />
-                <span style={{
-                  fontFamily: 'system-ui, sans-serif',
-                  fontSize: '0.65rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--crimson)',
-                }}>
-                  RSVP Confirmed
-                </span>
-              </div>
 
-              <h2 style={{
-                fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: 'clamp(2rem, 6vw, 2.8rem)',
-                color: 'var(--crimson)',
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              background: 'rgba(201,162,74,0.1)',
+              border: '1px solid rgba(201,162,74,0.3)',
+              borderRadius: '100px',
+              padding: '0.4rem 1.1rem',
+              marginBottom: '1.5rem',
+            }}>
+              <CheckCircle size={14} style={{ color: 'var(--gold)' }} />
+              <span style={{
+                fontFamily: 'system-ui, sans-serif',
+                fontSize: '0.65rem',
                 fontWeight: 700,
-                marginBottom: '1rem',
-                lineHeight: 1.25,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: 'var(--crimson)',
               }}>
-                Shukriya! 🌺
-              </h2>
-              <p style={{
-                fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: '1.4rem',
-                fontStyle: 'italic',
-                color: 'var(--text-mid)',
-                marginBottom: '1.5rem',
-                lineHeight: 1.5,
-              }}>
-                Milte hain 21 November ko!
-              </p>
+                RSVP Confirmed
+              </span>
+            </div>
+
+            <h2 style={{
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontSize: 'clamp(2rem, 6vw, 2.8rem)',
+              color: 'var(--crimson)',
+              fontWeight: 700,
+              marginBottom: '1rem',
+              lineHeight: 1.25,
+            }}>
+              Shukriya! 🌺
+            </h2>
+            <p style={{
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontSize: '1.4rem',
+              fontStyle: 'italic',
+              color: 'var(--text-mid)',
+              marginBottom: '1rem',
+              lineHeight: 1.5,
+            }}>
+              Milte hain 21 November ko!
+            </p>
+            <p style={{
+              fontFamily: 'system-ui, sans-serif',
+              fontSize: '0.88rem',
+              color: 'var(--text-light)',
+              lineHeight: 1.8,
+              maxWidth: '380px',
+              margin: '0 auto 1.5rem',
+            }}>
+              Your RSVP has been received, <strong style={{ color: 'var(--text-dark)' }}>{form.name}</strong>. We are so excited to celebrate with you. See you in Gaya!
+            </p>
+
+            <div style={{
+              background: 'var(--cream)',
+              borderRadius: '12px',
+              padding: '1.2rem',
+              marginBottom: '0.5rem',
+              border: '1px solid rgba(201,162,74,0.2)',
+            }}>
               <p style={{
                 fontFamily: 'system-ui, sans-serif',
-                fontSize: '0.88rem',
-                color: 'var(--text-light)',
-                lineHeight: 1.8,
-                maxWidth: '380px',
-                margin: '0 auto 2rem',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: 'var(--gold)',
+                marginBottom: '0.6rem',
               }}>
-                Your RSVP has been received, <strong style={{ color: 'var(--text-dark)' }}>{form.name}</strong>. We are so excited to celebrate with you. See you in Gaya!
+                Events you're attending
               </p>
-
-              <div style={{
-                background: 'var(--cream)',
-                borderRadius: '12px',
-                padding: '1.2rem',
-                marginBottom: '2rem',
-                border: '1px solid rgba(201,162,74,0.2)',
-              }}>
-                <p style={{
-                  fontFamily: 'system-ui, sans-serif',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'var(--gold)',
-                  marginBottom: '0.5rem',
-                }}>
-                  Events you're attending
-                </p>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  {EVENTS.filter(ev => form.events.includes(ev.id)).map(ev => (
-                    <span key={ev.id} style={{
-                      fontFamily: 'system-ui, sans-serif',
-                      fontSize: '0.78rem',
-                      background: 'rgba(122,31,43,0.08)',
-                      color: 'var(--crimson)',
-                      border: '1px solid rgba(122,31,43,0.15)',
-                      borderRadius: '100px',
-                      padding: '0.3rem 0.8rem',
-                    }}>
-                      {ev.icon} {ev.label}
-                    </span>
-                  ))}
-                </div>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                {EVENTS.filter(ev => form.events.includes(ev.id)).map(ev => (
+                  <span key={ev.id} style={{
+                    fontFamily: 'system-ui, sans-serif',
+                    fontSize: '0.78rem',
+                    background: 'rgba(201,162,74,0.12)',
+                    color: 'var(--crimson)',
+                    border: '1px solid rgba(201,162,74,0.25)',
+                    borderRadius: '100px',
+                    padding: '0.3rem 0.8rem',
+                  }}>
+                    {ev.icon} {ev.label}
+                  </span>
+                ))}
               </div>
+            </div>
 
-              <button
-                onClick={() => { setStatus('idle'); setForm({ name: '', phone: '', side: '', events: [], count: 1, dietary: 'none', message: '' }) }}
-                style={{
-                  fontFamily: 'system-ui, sans-serif',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  color: 'var(--text-light)',
-                  background: 'none',
-                  border: '1px solid rgba(44,26,14,0.15)',
-                  borderRadius: '100px',
-                  padding: '0.6rem 1.5rem',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s',
-                }}
-              >
-                Submit Another RSVP
-              </button>
-            </motion.div>
+            {/* UPI / Shagun Section */}
+            <UPISection />
+
+            <button
+              onClick={() => { setStatus('idle'); setForm({ name: '', phone: '', side: '', events: [], count: 1, dietary: 'none', message: '' }) }}
+              style={{
+                fontFamily: 'system-ui, sans-serif',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                letterSpacing: '0.1em',
+                color: 'var(--text-light)',
+                background: 'none',
+                border: '1px solid rgba(44,26,14,0.15)',
+                borderRadius: '100px',
+                padding: '0.6rem 1.5rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                marginTop: '0.5rem',
+              }}
+            >
+              Submit Another RSVP
+            </button>
           </div>
         </motion.div>
       </>
@@ -337,9 +452,9 @@ export default function RSVP() {
     >
       {/* Hero */}
       <section style={{
-        padding: '5rem 1.5rem 4rem',
+        padding: 'clamp(3rem, 8vw, 5rem) 1.5rem clamp(2rem, 5vw, 4rem)',
         textAlign: 'center',
-        background: 'linear-gradient(160deg, #FAF4E6 0%, #F2E8CE 100%)',
+        background: 'linear-gradient(160deg, #FFFBF0 0%, #F5E6C0 100%)',
         position: 'relative',
         overflow: 'hidden',
       }}>
@@ -353,7 +468,7 @@ export default function RSVP() {
           position: 'absolute', bottom: '-40px', left: '-40px',
           width: '160px', height: '160px',
           borderRadius: '50%',
-          border: '1px solid rgba(122,31,43,0.12)',
+          border: '1px solid rgba(201,162,74,0.15)',
         }} />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -361,7 +476,7 @@ export default function RSVP() {
             <span className="gold-badge" style={{ marginBottom: '1.2rem', display: 'inline-block' }}>RSVP</span>
             <h1 style={{
               fontFamily: "'Cormorant Garamond', Georgia, serif",
-              fontSize: 'clamp(2.4rem, 7vw, 4rem)',
+              fontSize: 'clamp(2.2rem, 7vw, 4rem)',
               color: 'var(--crimson)',
               fontWeight: 700,
               marginBottom: '1rem',
@@ -385,7 +500,7 @@ export default function RSVP() {
 
       {/* Form */}
       <section style={{
-        padding: '3rem 1.5rem 6rem',
+        padding: 'clamp(2rem, 5vw, 3rem) 1.5rem clamp(4rem, 8vw, 6rem)',
         background: 'var(--cream)',
       }}>
         <div className="container">
@@ -399,17 +514,16 @@ export default function RSVP() {
               margin: '0 auto',
               background: '#fff',
               borderRadius: '24px',
-              padding: 'clamp(2rem, 5vw, 3.5rem)',
+              padding: 'clamp(1.75rem, 5vw, 3.5rem)',
               boxShadow: '0 20px 60px rgba(44,26,14,0.09)',
               border: '1px solid rgba(201,162,74,0.18)',
             }}
           >
-            {/* Gold accent top */}
             <div style={{
               height: '4px',
-              background: 'linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson))',
+              background: 'linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold))',
               borderRadius: '4px 4px 0 0',
-              margin: 'calc(-2rem - 4px) calc(-2rem) 2.5rem',
+              margin: 'calc(-1.75rem - 4px) calc(-1.75rem) 2.5rem',
             }}
               className="form-top-bar"
             />
@@ -417,7 +531,7 @@ export default function RSVP() {
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
               <h2 style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: '1.8rem',
+                fontSize: 'clamp(1.5rem, 4vw, 1.8rem)',
                 color: 'var(--crimson)',
                 marginBottom: '0.4rem',
               }}>
@@ -449,10 +563,7 @@ export default function RSVP() {
                     placeholder="Your full name"
                     value={form.name}
                     onChange={e => set('name', e.target.value)}
-                    style={{
-                      ...inputStyle,
-                      borderColor: errors.name ? '#e53e3e' : 'rgba(201,162,74,0.3)',
-                    }}
+                    style={{ ...inputStyle, borderColor: errors.name ? '#e53e3e' : 'rgba(201,162,74,0.3)' }}
                     onFocus={e => { e.target.style.borderColor = 'var(--gold)'; e.target.style.boxShadow = '0 0 0 3px rgba(201,162,74,0.12)' }}
                     onBlur={e => { e.target.style.borderColor = errors.name ? '#e53e3e' : 'rgba(201,162,74,0.3)'; e.target.style.boxShadow = 'none' }}
                   />
@@ -475,10 +586,7 @@ export default function RSVP() {
                     placeholder="+91 98765 43210"
                     value={form.phone}
                     onChange={e => set('phone', e.target.value)}
-                    style={{
-                      ...inputStyle,
-                      borderColor: errors.phone ? '#e53e3e' : 'rgba(201,162,74,0.3)',
-                    }}
+                    style={{ ...inputStyle, borderColor: errors.phone ? '#e53e3e' : 'rgba(201,162,74,0.3)' }}
                     onFocus={e => { e.target.style.borderColor = 'var(--gold)'; e.target.style.boxShadow = '0 0 0 3px rgba(201,162,74,0.12)' }}
                     onBlur={e => { e.target.style.borderColor = errors.phone ? '#e53e3e' : 'rgba(201,162,74,0.3)'; e.target.style.boxShadow = 'none' }}
                   />
@@ -503,11 +611,11 @@ export default function RSVP() {
                         gap: '0.4rem',
                         padding: '1rem',
                         borderRadius: '12px',
-                        border: `1.5px solid ${form.side === opt.id ? 'var(--crimson)' : 'rgba(201,162,74,0.3)'}`,
-                        background: form.side === opt.id ? 'rgba(122,31,43,0.05)' : '#fff',
+                        border: `1.5px solid ${form.side === opt.id ? 'var(--gold)' : 'rgba(201,162,74,0.3)'}`,
+                        background: form.side === opt.id ? 'rgba(201,162,74,0.07)' : '#fff',
                         cursor: 'pointer',
                         transition: 'all 0.2s',
-                        boxShadow: form.side === opt.id ? '0 0 0 3px rgba(122,31,43,0.08)' : 'none',
+                        boxShadow: form.side === opt.id ? '0 0 0 3px rgba(201,162,74,0.12)' : 'none',
                         textAlign: 'center',
                       }}
                     >
@@ -541,7 +649,7 @@ export default function RSVP() {
                 {errors.side && <p style={{ fontFamily: 'system-ui', fontSize: '0.75rem', color: '#e53e3e', marginTop: '0.35rem' }}>{errors.side}</p>}
               </div>
 
-              {/* Events checkboxes */}
+              {/* Events */}
               <div>
                 <label style={labelStyle}>Events You'll Attend *</label>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
@@ -587,10 +695,7 @@ export default function RSVP() {
                           </div>
                         </div>
                         {checked && (
-                          <CheckCircle
-                            size={14}
-                            style={{ color: 'var(--gold)', marginLeft: 'auto', flexShrink: 0 }}
-                          />
+                          <CheckCircle size={14} style={{ color: 'var(--gold)', marginLeft: 'auto', flexShrink: 0 }} />
                         )}
                       </label>
                     )
@@ -599,7 +704,7 @@ export default function RSVP() {
                 {errors.events && <p style={{ fontFamily: 'system-ui', fontSize: '0.75rem', color: '#e53e3e', marginTop: '0.35rem' }}>{errors.events}</p>}
               </div>
 
-              {/* Guest count stepper */}
+              {/* Guest count */}
               <div>
                 <label style={labelStyle}>Number of Guests (incl. yourself)</label>
                 <div style={{
@@ -641,16 +746,16 @@ export default function RSVP() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => set('count', Math.min(5, form.count + 1))}
+                    onClick={() => set('count', Math.min(10, form.count + 1))}
                     style={{
                       width: '32px', height: '32px',
                       borderRadius: '50%',
                       border: '1.5px solid rgba(201,162,74,0.4)',
                       background: 'rgba(201,162,74,0.08)',
-                      cursor: form.count === 5 ? 'not-allowed' : 'pointer',
+                      cursor: form.count === 10 ? 'not-allowed' : 'pointer',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: form.count === 5 ? '#ccc' : 'var(--gold)',
-                      opacity: form.count === 5 ? 0.5 : 1,
+                      color: form.count === 10 ? '#ccc' : 'var(--gold)',
+                      opacity: form.count === 10 ? 0.5 : 1,
                       transition: 'all 0.15s',
                     }}
                   >
@@ -666,7 +771,7 @@ export default function RSVP() {
                 </div>
               </div>
 
-              {/* Dietary preference */}
+              {/* Dietary */}
               <div>
                 <label style={labelStyle}>Dietary Preference</label>
                 <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
@@ -679,8 +784,8 @@ export default function RSVP() {
                         gap: '0.5rem',
                         padding: '0.6rem 1rem',
                         borderRadius: '100px',
-                        border: `1.5px solid ${form.dietary === opt.id ? 'var(--crimson)' : 'rgba(201,162,74,0.3)'}`,
-                        background: form.dietary === opt.id ? 'rgba(122,31,43,0.07)' : '#fff',
+                        border: `1.5px solid ${form.dietary === opt.id ? 'var(--gold)' : 'rgba(201,162,74,0.3)'}`,
+                        background: form.dietary === opt.id ? 'rgba(201,162,74,0.08)' : '#fff',
                         cursor: 'pointer',
                         transition: 'all 0.18s',
                       }}
@@ -734,7 +839,7 @@ export default function RSVP() {
                 />
               </div>
 
-              {/* Error message */}
+              {/* Error */}
               <AnimatePresence>
                 {status === 'error' && (
                   <motion.div
@@ -773,13 +878,13 @@ export default function RSVP() {
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase',
                   background: status === 'loading'
-                    ? 'rgba(122,31,43,0.6)'
-                    : 'linear-gradient(135deg, var(--crimson), var(--crimson-light))',
-                  color: '#fff',
+                    ? 'rgba(201,162,74,0.5)'
+                    : 'linear-gradient(135deg, var(--gold), var(--gold-light))',
+                  color: 'var(--text-dark)',
                   border: 'none',
                   borderRadius: '12px',
                   cursor: status === 'loading' ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 6px 24px rgba(122,31,43,0.25)',
+                  boxShadow: '0 6px 24px rgba(201,162,74,0.3)',
                   transition: 'all 0.25s',
                   display: 'flex',
                   alignItems: 'center',
@@ -789,12 +894,12 @@ export default function RSVP() {
                 onMouseEnter={e => {
                   if (status !== 'loading') {
                     e.currentTarget.style.transform = 'translateY(-2px)'
-                    e.currentTarget.style.boxShadow = '0 10px 32px rgba(122,31,43,0.35)'
+                    e.currentTarget.style.boxShadow = '0 10px 32px rgba(201,162,74,0.45)'
                   }
                 }}
                 onMouseLeave={e => {
                   e.currentTarget.style.transform = 'translateY(0)'
-                  e.currentTarget.style.boxShadow = '0 6px 24px rgba(122,31,43,0.25)'
+                  e.currentTarget.style.boxShadow = '0 6px 24px rgba(201,162,74,0.3)'
                 }}
               >
                 {status === 'loading' ? (
@@ -824,7 +929,7 @@ export default function RSVP() {
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @media (max-width: 480px) {
           .form-top-bar {
-            margin: calc(-2rem - 4px) calc(-1.5rem) 2rem !important;
+            margin: calc(-1.75rem - 4px) calc(-1.75rem) 2rem !important;
           }
         }
       `}</style>
